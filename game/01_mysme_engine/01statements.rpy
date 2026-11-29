@@ -2242,6 +2242,8 @@ python early:
         # start_msg, choices,
         final_properties['start_msg'] = emails[0]
         final_properties['choices'] = final_choices
+
+        guest = Guestv3(**final_properties)
         return
 
     renpy.register_statement('email',
