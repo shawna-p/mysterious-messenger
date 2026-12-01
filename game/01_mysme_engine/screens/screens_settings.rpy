@@ -800,7 +800,7 @@ screen other_settings():
                 action [Function(renpy.full_restart)]
             textbutton _('Start Over'):
                 action CConfirm(_("Are you sure you want to start over? You'll be unable to return to this point except through a save file."),
-                    MMGoTo('restart_game', main_menu))
+                    MMGoTo('restart_game'))
         # null height 459
     hbox:
         spacing 20

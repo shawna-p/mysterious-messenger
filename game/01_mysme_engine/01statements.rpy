@@ -2243,7 +2243,7 @@ python early:
         final_properties['start_msg'] = emails[0]
         final_properties['choices'] = final_choices
 
-        guest = Guestv3(**final_properties)
+        # guest = Guestv3(**final_properties)
         return
 
     renpy.register_statement('email',

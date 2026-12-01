@@ -1044,9 +1044,10 @@ screen menu_header(title, return_action=NullAction,
                         action [Hide('preferences'),
                                 Hide('profile_pic'),
                                 Hide('other_settings'),
+                                Hide('save_load'),
                                 ShowMenu('preferences')]
                     else:
-                        action ShowMenu("preferences")
+                        action [Hide('save_load'), ShowMenu("preferences")]
         else:
             null width 72
 
