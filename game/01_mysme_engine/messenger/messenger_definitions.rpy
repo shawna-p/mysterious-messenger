@@ -103,6 +103,8 @@ init -4 python:
             If this message has an image relating to an in-game CG, return
             the CG image.
             """
+            if not i.img:
+                return
 
             if self.what.startswith("cg "):
                 # don't need to add cg to the start of this filepath

@@ -627,6 +627,8 @@ python early:
             Return the large or small profile picture depending
             on the_size, resized to the given size.
             """
+            if self.prof_pic is False:
+                return Null()
 
             max_small = 110 * 1.2
             # If this character has a bonus_pfp, it gets priority
