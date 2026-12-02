@@ -103,7 +103,7 @@ init -4 python:
             If this message has an image relating to an in-game CG, return
             the CG image.
             """
-            if not i.img:
+            if not self.img:
                 return
 
             if self.what.startswith("cg "):
