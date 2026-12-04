@@ -104,7 +104,7 @@ screen viewCG_fullsize(fullsizeCG):
 
     dismiss action ToggleVariable("close_visible", False, True)
 
-    if isinstance(fullsizeCG, Album) or isinstance(fullsizeCG, GalleryImage):
+    if isinstance(fullsizeCG, Album) or isinstance(fullsizeCG, GalleryImage): ## TODO: TEST
         add fullsizeCG.chat_img:
             align (0.5, 0.5)
             if fullscreen_on:

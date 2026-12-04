@@ -124,7 +124,7 @@ screen music_room(mr):
                     xalign 0.5 spacing 60
                     add "gui/music_room/ost_cover.webp" xalign 0.5:
                         ysize 300 fit "contain"
-                    if current_track:
+                    if current_track: ## TODO: TEST
                         label current_track.name style 'music_room_title'
                     else:
                         null width config.screen_width-440
