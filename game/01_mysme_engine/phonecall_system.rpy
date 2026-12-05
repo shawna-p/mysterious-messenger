@@ -900,7 +900,7 @@ screen incoming_call(phonecall, countdown_time=10):
 
 
 ## Screen that shows the pick up/answer buttons at the bottom
-screen phone_footer(answer_action=False, center_item=False, hangup_action=False):
+screen phone_footer(answer_action=None, center_item=False, hangup_action=None):
     frame:
         xysize(config.screen_width-40, 200)
         yalign 1.0 yoffset -70
