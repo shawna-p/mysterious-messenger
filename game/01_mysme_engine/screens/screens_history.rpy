@@ -123,7 +123,7 @@ screen select_history_route():
             for route in all_routes:
                 textbutton "[route.route_history_title!t]":
                     if route.history_background:
-                        background Transform(route.history_background, alpha=0.8)
+                        background Transform((route.history_background or Null()), alpha=0.8)
                         hover_background route.history_background
                         foreground 'menu_select_btn_clear'
                     action [SetVariable('which_history_route', route.route),
