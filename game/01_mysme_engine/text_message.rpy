@@ -461,11 +461,11 @@ screen text_animation(i, animate=False, anti=False):
 
             frame at transformVar:
                 # Check if it's an image
-                if i.img and not "{image" in i.what:
+                if i.img and "{image" not in i.what:
                     style i.text_img_style
                     imagebutton:
                         focus_mask True
-                        idle smallCG(cg_helper(i.what))
+                        idle smallCG(cg_helper(i.what, completely_ignore=not (i.img and not "{image" in i.what)))
                         alt _("Open image")
                         if not choosing:
                             action ShowCG(i.what)

@@ -1,6 +1,6 @@
 
 init python:
-    def cg_helper(what, who=False, instant_unlock=False):
+    def cg_helper(what, who=False, instant_unlock=False, completely_ignore=False):
         """
         Correct the dialogue into a filepath for unlocking a CG or
         adding it to an unlock list to unlock later.
@@ -16,7 +16,13 @@ init python:
             True if this CG should be unlocked immediately. Otherwise, it is
             added to a list and unlocked later (used, for example, in
             unlocking CGs sent through text message).
+        completely_ignore : bool
+            If True, this is a superfluous screen call which can be ignored.
         """
+        if not isinstance(what, str):
+            return "cannot_find_img"
+        if completely_ignore:
+            return "cannot_find_img"
 
         if what.startswith("cg "):
             # don't need to add cg to the start of this filepath
@@ -71,6 +77,10 @@ init python:
             return bigCG.chat_thumb
         elif isinstance(bigCG, GalleryImage):
             return bigCG.chat_thumb
+        elif not isinstance(bigCG, str):
+            return Null()
+        elif bigCG == "cannot_find_img":
+            return Null()
 
 
         if bigCG.startswith("cg "):
