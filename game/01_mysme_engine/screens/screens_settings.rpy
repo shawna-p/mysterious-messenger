@@ -229,7 +229,7 @@ screen pic_and_pronouns():
                 idle 'change_mc_pfp'
                 action Show('pick_mc_pfp')
             null height 3
-            text "Name:" size 28 color "#fff" font gui.serif_1
+            text _("Name:") size 28 color "#fff" font gui.serif_1
             null height 2
             # Edit MC's Name
             fixed:
