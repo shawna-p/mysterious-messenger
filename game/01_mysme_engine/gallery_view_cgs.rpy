@@ -70,9 +70,10 @@ init python:
 
         return filepath
 
-    def smallCG(bigCG):
+    def smallCG(bigCG, ignore=False):
         """Return a downsized version of bigCG."""
-
+        if ignore:
+            return Null()
         if isinstance(bigCG, Album):
             return bigCG.chat_thumb
         elif isinstance(bigCG, GalleryImage):

@@ -190,7 +190,7 @@ screen chat_animation(i, anti=False, no_anim=False):
                 else: # it's a CG
                     imagebutton:
                         focus_mask True
-                        idle smallCG(i.album_obj)
+                        idle smallCG(i.album_obj, ignore=not i.img)
                         if not choosing:
                             action [ShowCG(i.album_obj)]
                         alt i.alt_text(anti)
