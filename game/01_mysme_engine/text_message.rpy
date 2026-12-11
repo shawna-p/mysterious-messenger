@@ -468,7 +468,7 @@ screen text_animation(i, animate=False, anti=False):
                         idle smallCG(cg_helper(i.what, completely_ignore=not (i.img and "{image" not in i.what)))
                         alt _("Open image")
                         if not choosing:
-                            action ShowCG(i.what)
+                            action ShowCG(i.what, ignore=not (i.img and "{image" not in i.what))
                 else:
                     style i.text_bubble_style
                     yalign 0.0
