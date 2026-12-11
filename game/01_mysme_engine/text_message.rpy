@@ -465,7 +465,7 @@ screen text_animation(i, animate=False, anti=False):
                     style i.text_img_style
                     imagebutton:
                         focus_mask True
-                        idle smallCG(cg_helper(i.what, completely_ignore=not (i.img and not "{image" in i.what)))
+                        idle smallCG(cg_helper(i.what, completely_ignore=not (i.img and "{image" not in i.what)))
                         alt _("Open image")
                         if not choosing:
                             action ShowCG(i.what)
