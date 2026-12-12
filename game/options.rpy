@@ -130,8 +130,8 @@ define config.window = "auto"
 
 ## Transitions used to show and hide the dialogue window
 
-define config.window_show_transition = Dissolve(.2)
-define config.window_hide_transition = Dissolve(.2)
+define config.window_show_transition = None#Dissolve(.2)
+define config.window_hide_transition = None#Dissolve(.2)
 
 
 ## Preference defaults #########################################################
