@@ -192,7 +192,7 @@ screen chat_animation(i, anti=False, no_anim=False):
                         focus_mask True
                         idle smallCG(i.album_obj, ignore=(not i.img or '{image' in i.what))
                         if not choosing:
-                            action [ShowCG(i.album_obj)]
+                            action [ShowCG(i.album_obj, ignore=(not i.img or '{image' in i.what))]
                         alt i.alt_text(anti)
 
 

@@ -102,7 +102,7 @@ init -6 python:
         """A special Action for displaying a CG to the player."""
 
         def __init__(self, img, *args, **kwargs):
-            if kwargs.get('ignore'):
+            if kwargs.pop('ignore'):
                 img = "cannot_find_img"
             elif not isinstance(img, Album) and not isinstance(img, GalleryImage):
                 img = cg_helper(img)
