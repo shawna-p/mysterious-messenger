@@ -99,7 +99,16 @@ init -6 python:
 
 
     class ShowCG(ShowMenu):
-        """A special Action for displaying a CG to the player."""
+        """
+        A special Action for displaying a CG to the player.
+
+        Parameters:
+        -----------
+        img : str, Album, GalleryImage
+            The image to show as a CG.
+        ignore : bool
+            Keyword argument. If True, this image is ignored.
+        """
 
         def __init__(self, img, *args, **kwargs):
             if kwargs.pop('ignore'):
