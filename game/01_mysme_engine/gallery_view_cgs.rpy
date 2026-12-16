@@ -71,7 +71,17 @@ init python:
         return filepath
 
     def smallCG(bigCG, ignore=False):
-        """Return a downsized version of bigCG."""
+        """
+        Return a downsized version of bigCG.
+
+        Arguments:
+        ----------
+        bigCG : string, Album, GalleryImage
+            The image used for this CG.
+        ignore : bool
+            If True, ignore this call and just return Null. Used for screens
+            to avoid unnecessary calculations on non-CGs.
+        """
         if ignore:
             return Null()
         if isinstance(bigCG, Album):
