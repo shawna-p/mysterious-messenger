@@ -107,7 +107,8 @@ init -6 python:
         img : str, Album, GalleryImage
             The image to show as a CG.
         ignore : bool
-            Keyword argument. If True, this image is ignored.
+            Keyword argument. If True, this image is ignored. Used to avoid
+            screen prediction throwing errors.
         """
 
         def __init__(self, img, *args, **kwargs):
