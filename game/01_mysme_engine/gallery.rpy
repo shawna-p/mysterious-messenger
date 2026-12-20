@@ -383,7 +383,8 @@ init python:
 
     def has_unseen(album):
         """Return True if an album has a photo that hasn't been seen."""
-
+        if not album:
+            return False
         for photo in album:
             if not photo.seen_in_album and photo.unlocked:
                 return True
@@ -714,11 +715,11 @@ screen char_album(caption, name=None, album=None, cover=None):
                 xysize (241, 64)
                 background caption
                 hover_background Fixed(caption, caption)
-                if len(name) > 6:
-                    text name + ' (' + str(get_album_len(album)) + ')':
+                if name and len(name) > 6:
+                    text str(name) + ' (' + str(get_album_len(album)) + ')':
                         style 'album_text_long'
                 else:
-                    text name + ' (' + str(get_album_len(album)) + ')':
+                    text str(name) + ' (' + str(get_album_len(album)) + ')':
                         style 'album_text_short'
 
         action Show('character_gallery', album=album,
@@ -741,7 +742,7 @@ screen character_gallery(album, caption, name):
                 xysize (241, 64)
                 xalign 0.01
                 add caption
-                if len(name) > 6:
+                if name and len(name) > 6:
                     text name + ' (' + str(get_album_len(album)) + ')':
                         style 'album_text_long'
                 else:

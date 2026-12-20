@@ -277,7 +277,9 @@ init python:
         A convenience function to return the length of an album, depending
         on whether it is a list or a GalleryAlbum.
         """
-        if isinstance(album, GalleryAlbum):
+        if not album:
+            return 0
+        elif isinstance(album, GalleryAlbum):
             return len(album.images)
         else:
             return len(album)
