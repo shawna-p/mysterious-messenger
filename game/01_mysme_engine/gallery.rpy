@@ -397,7 +397,6 @@ init python:
 
         Used to retrieve Album titles/labels.
         """
-
         result = get_char_from_file_id(file_id)
         if result is None:
             # This album name isn't associated with a character; probably
@@ -678,11 +677,9 @@ screen photo_album():
 ## that will take you to the desired character's album.
 screen char_album(caption, name=None, album=None, cover=None):
 
-    default name = name if name is not None else get_name_from_file_id(caption)
-    default album = album if name is not None else getattr(store, convert_to_file_name(caption) + "_album")
-    default cover = cover if name is not None else convert_to_file_name(caption) + "_album_cover"
-    # Caption is actually the file_id
-    default caption = caption if name is not None else 'cg_label_' + convert_to_file_name(caption)
+    $ temp_cp = caption if name is not None else 'cg_label_' + convert_to_file_name(caption)
+    $ temp_name = (name if name is not None else get_name_from_file_id(caption))
+    $ temp_album = (album if name is not None else getattr(store, convert_to_file_name(caption) + "_album"))
 
     button:
         vbox:
@@ -696,7 +693,7 @@ screen char_album(caption, name=None, album=None, cover=None):
                 frame at album_tilt:
                     xysize (157, 137)
                     foreground 'cg_frame_dark'
-                    background cover
+                    background (cover if name is not None else convert_to_file_name(caption) + "_album_cover")
                     align (1.0, 0.0)
                     xoffset 35
                     yoffset -42
@@ -705,25 +702,26 @@ screen char_album(caption, name=None, album=None, cover=None):
                 frame:
                     xysize (157, 137)
                     foreground 'cg_frame'
-                    background cover
+                    background (cover if name is not None else convert_to_file_name(caption) + "_album_cover")
                     align (0.5, 0.5)
 
-                if has_unseen(album):
+                if has_unseen(temp_album):
                     add 'new_sign' align (1.0, 0.0)
 
             frame:
                 xysize (241, 64)
-                background caption
-                hover_background Fixed(caption, caption)
-                if name and len(name) > 6:
-                    text str(name) + ' (' + str(get_album_len(album)) + ')':
+                # Caption is actually the file_id
+                background temp_cp
+                hover_background Fixed(temp_cp, temp_cp)
+                if temp_name and len(temp_name) > 6:
+                    text str(temp_name) + ' (' + str(get_album_len(temp_album)) + ')':
                         style 'album_text_long'
                 else:
-                    text str(name) + ' (' + str(get_album_len(album)) + ')':
+                    text str(temp_name) + ' (' + str(get_album_len(temp_album)) + ')':
                         style 'album_text_short'
 
-        action Show('character_gallery', album=album,
-                                caption=caption, name=name)
+        action Show('character_gallery', album=temp_album,
+                                caption=temp_cp, name=temp_name)
 
 
 
