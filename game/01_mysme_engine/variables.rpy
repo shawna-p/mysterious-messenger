@@ -932,8 +932,9 @@ init -6 python:
             link = header + sub_header
 
         # Now show the error message screen
-        renpy.show_screen('script_error', message=sentence, link=link,
-            link_text=link_text)
+        if not renpy.predicting():
+            renpy.show_screen('script_error', message=sentence, link=link,
+                link_text=link_text)
 
     def combine_lists(*args):
         """
