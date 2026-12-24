@@ -100,21 +100,23 @@ init -50 python:
                 achievement.register(self.id, stat_max=stat_max,
                     stat_modulo=stat_modulo or None)
 
-        def get_timestamp(self, format=_("%b %d, %Y @ %I:%M %p{#achievement_timestamp}")):
+        def get_timestamp(self, format=None):
             """
             Return the timestamp when this achievement was granted,
             using the provided string format.
             """
+            if format is None:
+                format = myconfig.DEFAULT_TIMESTAMP_FORMAT
             if self.has():
                 format = renpy.translation.translate_string(format)
-                return _strftime(format, self._timestamp)
+                return _strftime(format, time.localtime(self._timestamp))
             else:
                 return ""
 
         @property
         def _timestamp(self):
-            if store.persistent.achievement_timestamp is not None:
-                return store.persistent.achievement_timestamp.get(self.id, None)
+            if persistent.achievement_timestamp is not None:
+                return persistent.achievement_timestamp.get(self.id, None)
             else:
                 return None
 
@@ -122,14 +124,7 @@ init -50 python:
         def timestamp(self):
             """Return the timestamp when this achievement was granted."""
             if self.has():
-                try:
-                    ts = datetime.fromtimestamp(self._timestamp)
-                except TypeError:
-                    if config.developer:
-                        print("WARNING: Could not find timestamp for achievement with ID {}".format(self.id))
-                    return ""
-                return __("Unlocked ") + self.get_timestamp(
-                    _("%b %d, %Y @ %I:%M %p{#achievement_timestamp}"))
+                return __("Unlocked %s{#achievement_unlock_timestamp}") % self.get_timestamp()
             else:
                 return ""
 
@@ -427,6 +422,8 @@ init -999 python in myconfig:
     ## A sound to play when the achievement is granted
     ACHIEVEMENT_SOUND = None
     ACHIEVEMENT_CHANNEL = "audio"
+    ## How timestamps are formatted for achievements, by default.
+    DEFAULT_TIMESTAMP_FORMAT = _("%b %d, %Y @ %I:%M %p{#achievement_timestamp}")
 
 ## Track the time each achievement was earned at
 default persistent.achievement_timestamp = dict()
