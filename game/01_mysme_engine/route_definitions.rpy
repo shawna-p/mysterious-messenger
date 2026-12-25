@@ -551,7 +551,7 @@ init -6 python:
         @property
         def seen_all_endings(self):
             """Return True if the player has seen all endings on this route."""
-            return (num_seen_endings == len(self.ending_labels))
+            return (self.num_seen_endings == len(self.ending_labels))
 
 
     def check_and_unlock_story():
