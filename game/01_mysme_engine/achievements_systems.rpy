@@ -431,4 +431,5 @@ default persistent.achievement_timestamp = dict()
 ## multiple achievements are earned at once
 default onscreen_achievements = dict()
 
-image blue_ui_bg = Frame("Menu Screens/Day Select/daychat01_2.webp", 20, 15, 20, 15)
+# image blue_ui_bg = Frame("Menu Screens/Day Select/daychat01_2.webp", 20, 15, 20, 15)
+image blue_ui_bg = Frame("Menu Screens/Day Select/daychat01_1.webp", 20, 15, 20, 15)

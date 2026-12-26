@@ -1529,7 +1529,8 @@ image menu_settings_panel_bright = Frame("Menu Screens/Main Menu/settings_sound_
 image menu_settings_panel_light = Frame("Menu Screens/Main Menu/settings_sound_panel_light.webp",60,200,60,120)
 image menu_sound_sfx = "Menu Screens/Main Menu/settings_sound_sfx.webp"
 image menu_other_box = Frame("Menu Screens/Main Menu/settings_sound_sfx.webp", 10, 10)
-image menu_ringtone_box = Frame("Menu Screens/Main Menu/daychat01_3.webp", 35, 35)
+# image menu_ringtone_box = Frame("Menu Screens/Main Menu/daychat01_3.webp", 35, 35)
+image menu_ringtone_box = Frame("Menu Screens/Main Menu/daychat01_1.webp", 35, 35)
 
 # Settings tabs
 image menu_tab_inactive = Frame("Menu Screens/Main Menu/settings_tab_inactive.webp",10,10)
