@@ -36,19 +36,15 @@ screen text_message_hub():
 ## Displays an individual message preview.
 screen text_hub_display(i):
 
-    default text_log = i.text_msg.msg_list
-    default text_read = i.text_msg.read
-    default text_label = i.text_msg.reply_label
-    default text_notified = i.text_msg.notified
-    default last_text = False if not text_log else text_log[-1]
-    default text_time = False if not text_log else text_log[-1].thetime
+    $ last_text = False if not i.text_msg.msg_list else i.text_msg.msg_list[-1]
+    $ text_time = False if not i.text_msg.msg_list else i.text_msg.msg_list[-1].thetime
 
     button:
         style_prefix 'text_msg'
-        selected last_text and text_read
+        selected last_text and i.text_msg.read
         # If there's a label, jump to it, otherwise
         # just show the messages.
-        action If((text_label and i.real_time_text),
+        action If((i.text_msg.reply_label and i.real_time_text),
 
                     [Function(text_message_begin, text_person=i),
                     Jump('play_text_message')],
@@ -69,13 +65,13 @@ screen text_hub_display(i):
             frame:
                 style_prefix 'text_timestamp'
                 has vbox
-                if last_text and not text_read:
+                if last_text and not i.text_msg.read:
                     spacing 30
                 else:
                     spacing 10
                 text text_time.get_text_msg_time()
                 hbox:
-                    if last_text and text_read:
+                    if last_text and i.text_msg.read:
                         add 'read_text_envelope'
                     else:
                         add 'new_text'
