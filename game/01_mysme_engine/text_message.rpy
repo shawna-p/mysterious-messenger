@@ -182,8 +182,7 @@ screen text_msg_popup(c, last_msg=False, hide_screen='text_msg_popup',
     #modal True
     zorder 100
 
-    default send_next = not last_msg
-    default last_msg = last_msg if last_msg else c.text_msg.msg_list[-1] if len(c.text_msg.msg_list) > 0 else False
+    $ last_msg = last_msg if last_msg else c.text_msg.msg_list[-1] if len(c.text_msg.msg_list) > 0 else False
 
     frame:
         style_prefix 'text_popup'
@@ -194,7 +193,7 @@ screen text_msg_popup(c, last_msg=False, hide_screen='text_msg_popup',
             alt _("Close")
             # Randomly decide whether to send another message each time
             # the player closes the popup (25% chance)
-            if not random.randint(0,3) and send_next:
+            if not random.randint(0,3) and not last_msg:
                 action [Hide(hide_screen),
                         Function(reset_text_popup, popup_tag),
                         Function(deliver_next)]
@@ -227,7 +226,7 @@ screen text_msg_popup(c, last_msg=False, hide_screen='text_msg_popup',
     ## Another timer which goes off every few seconds to see if it should
     ## send another text message. Has a 50% chance.
     timer 3.25:
-        action If(random.randint(0,1) and send_next,
+        action If(random.randint(0,1) and not last_msg,
             [Hide(hide_screen, Dissolve(0.25)),
                 Function(reset_text_popup, popup_tag),
                 Function(deliver_next)],
