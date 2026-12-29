@@ -117,7 +117,6 @@ style text_timestamp_hbox:
     xalign 1.0
 
 
-
 init python:
 
     def MMGoToText(c, popup_tag):
@@ -167,7 +166,6 @@ init python:
 
     def reset_text_popup(tag):
         """Reset information saved on the text popup."""
-
         i = store.showing_text_screens.pop(tag, None)
         store.showing_text_screens.pop(i, None)
 
