@@ -179,7 +179,6 @@ init python:
 screen text_msg_popup(c, last_msg=False, hide_screen='text_msg_popup',
         popup_tag=None, offset=(0, 0)):
 
-    #modal True
     zorder 100
 
     $ last_msg = last_msg if last_msg else c.text_msg.msg_list[-1] if len(c.text_msg.msg_list) > 0 else False
