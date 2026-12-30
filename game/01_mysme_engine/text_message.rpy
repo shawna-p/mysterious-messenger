@@ -291,11 +291,6 @@ style text_popup_button_text:
 ########################################################
 screen text_message_footer(c):
 
-    default text_log = c.text_msg.msg_list
-    default text_read = c.text_msg.read
-    default text_label = c.text_msg.reply_label
-    default last_msg = False if not text_log else text_log[-1]
-
     vbox:
         xalign 0.5 yalign 1.0 yoffset -30
         frame:
@@ -304,7 +299,7 @@ screen text_message_footer(c):
         button:
             xsize 468 ysize 95
             xalign 0.5
-            sensitive (text_log and text_label and not last_msg.who.right_msgr)
+            sensitive (c.text_msg.msg_list and c.text_msg.reply_label and not c.text_msg.msg_list[-1].who.right_msgr)
             idle_background 'text_answer_active'
             hover_background 'text_answer_animation'
             foreground Transform('text_answer_text', align=(0.5, 0.5))
@@ -370,8 +365,6 @@ screen text_message_screen(sender, animate=True):
 
     tag menu
 
-    default textlog = sender.text_msg.msg_list
-
     python:
         if not _menu or main_menu:
             yadj.value = yadjValue
@@ -402,22 +395,22 @@ screen text_message_screen(sender, animate=True):
         has vbox
         spacing 20
 
-        for ind, i index id(i) in enumerate(textlog[-bubbles_to_keep:]):
+        for ind, i index id(i) in enumerate(sender.text_msg.msg_list[-bubbles_to_keep:]):
             # Show the date separator if applicable
-            if (len(textlog) > 0 and ind > 0
-                    and i.thetime.time_diff_minimum(textlog[ind-1].thetime, day=1)):
+            if (len(sender.text_msg.msg_list) > 0 and ind > 0
+                    and i.thetime.time_diff_minimum(sender.text_msg.msg_list[ind-1].thetime, day=1)):
                 use text_date_separator(i.thetime)
-            elif (len(textlog) > 0 and textlog[0] == i):
+            elif (len(sender.text_msg.msg_list) > 0 and sender.text_msg.msg_list[0] == i):
                 use text_date_separator(i.thetime)
-            elif (len(textlog) > bubbles_to_keep
-                    and textlog[-bubbles_to_keep] == i):
+            elif (len(sender.text_msg.msg_list) > bubbles_to_keep
+                    and sender.text_msg.msg_list[-bubbles_to_keep] == i):
                 use text_date_separator(i.thetime)
             fixed:
                 yfit True xfit True
-                if i == textlog[-1]:
+                if i == sender.text_msg.msg_list[-1]:
                     use text_animation(i, False, True)
                 use text_animation(i, (sender.real_time_text
-                    and i == textlog[-1] and animate
+                    and i == sender.text_msg.msg_list[-1] and animate
                     and (not _menu or main_menu)))
 
         null height 5
