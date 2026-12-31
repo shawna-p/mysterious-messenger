@@ -389,8 +389,7 @@ screen text_message_screen(sender, animate=True):
         draggable True
         mousewheel True
         ysize config.screen_height-311
-        yalign 1.0
-        yoffset -144
+        yanchor 1.0 ypos position(-144, 1.0)
 
         has vbox
         spacing 20
