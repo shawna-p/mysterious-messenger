@@ -419,7 +419,7 @@ screen text_message_screen(sender, animate=True):
         frame:
             xalign 0.5
             ymaximum 40
-            yalign 1.0 yoffset -125
+            yanchor 1.0 ypos position(-125, 1.0)
             background 'text_msg_line'
 
 
